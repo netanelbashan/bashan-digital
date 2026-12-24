@@ -9,7 +9,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 /* the floating preview for the demo sites */
 {const pk=$('.peek'),pi=pk&&pk.querySelector('img');if(pk&&matchMedia('(hover:hover)').matches){let x=0,y=0,tx=0,ty=0,on=0,run=0;const step=()=>{x+=(tx-x)*(calm?1:.16);y+=(ty-y)*(calm?1:.16);pk.style.translate=`${Math.round(x)}px ${Math.round(y)}px`;pk.style.rotate=calm?'0deg':`${Math.max(-6,Math.min(6,(tx-x)*.04)).toFixed(2)}deg`;if(on||Math.abs(tx-x)>.5)requestAnimationFrame(step);else run=0};
-const place=e=>{const w=pk.offsetWidth,h=pk.offsetHeight;tx=Math.min(innerWidth-w-16,Math.max(16,e.clientX-w-34));ty=Math.min(innerHeight-h-16,Math.max(80,e.clientY-h/2))};
+const place=e=>{const w=pk.offsetWidth,h=pk.offsetHeight;tx=Math.min(innerWidth-w-16,Math.max(16,EN?e.clientX+34:e.clientX-w-34));ty=Math.min(innerHeight-h-16,Math.max(80,e.clientY-h/2))};
 $$('.demos a').forEach(a=>{a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;pi.src=a.dataset.img;place(e);if(!on){x=tx;y=ty}on=1;pk.classList.add('on');if(!run){run=1;requestAnimationFrame(step)}});a.addEventListener('pointermove',place);a.addEventListener('pointerleave',()=>{on=0;pk.classList.remove('on')})})}}
 /* on a phone there is no hover: each site scrolls once when it is in the middle of the screen */
 {const wins=$$('.win');wins.forEach(w=>{const i=w.querySelector('img'),set=()=>w.style.setProperty('--dur',Math.max(6,Math.min(14,i.naturalHeight/i.naturalWidth*1.6)).toFixed(1)+'s');i.complete?set():i.addEventListener('load',set)});
