@@ -27,7 +27,7 @@ let mode=1,x=-99,y=-99,live=0,seen=0,a1={x:0,y:0},tr=[];
 R.classList.add('cur');ch.innerHTML='<i class="ring"></i><i class="pt"></i><b class="lbl">'+(R.lang==='en'?'View':'לצפייה')+'</b>';
 const place=(e,X,Y,t='')=>e&&(e.style.translate=X+'px '+Y+'px',e.style.transform=t);
 const go=()=>{if(!live&&mode){live=1;requestAnimationFrame(tick)}};
-function look(t){const q=t&&t.closest?t:null,w=q&&q.closest('.wk a,.shot'),l=q&&q.closest('a,button,label');ch.classList.toggle('view',!!w);ch.classList.toggle('link',!!l&&!w);ch.classList.toggle('dark',!!(q&&q.closest('.bt.p,.up li:last-child,.band,[aria-pressed=true]')))}
+function look(t){const q=t&&t.closest?t:null,w=q&&q.closest('.wk a,.shot'),l=q&&q.closest('a,button,label');ch.classList.toggle('view',!!w);ch.classList.toggle('link',!!l&&!w);ch.classList.toggle('dark',!!(q&&(q.closest('.bt.p,.up li:last-child,.band,.scrolled .nv .go,[aria-pressed=true]')||q.closest('.split')&&(x>innerWidth/2)===(R.lang!=='en'))))}
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;if(!seen){seen=1;a1.x=x;a1.y=y}ch.classList.remove('off');look(e.target);if(mode===1&&!calm){const p=tr[tr.length-1];if(!p||Math.hypot(p.x-x,p.y-y)>5)tr.push({x,y,t:performance.now()})}go()},{passive:true});
 D.documentElement.addEventListener('mouseleave',()=>{ch.classList.add('off');tr=[]});addEventListener('scroll',()=>{if(seen)look(D.elementFromPoint(x,y))},{passive:true});
 function paint(now){g.clearRect(0,0,W,H);const life=760;while(tr.length&&now-tr[0].t>life)tr.shift();const pts=tr.concat({x,y,t:now});

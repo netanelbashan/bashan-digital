@@ -27,7 +27,7 @@ const step=()=>{const g=stage(raw());want+=(g-want)*.2;paint(want);const dur=v.d
 const go=()=>{if(!on){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});v.addEventListener('loadedmetadata',go);paint(0);go()}}
 /* the glass logo turns as the list scrolls past it */
 {const sv=$('.spin'),box=$('.meet');if(!calm&&sv){sv.src=innerWidth<760&&sv.dataset.m?sv.dataset.m:sv.dataset.d;sv.preload='auto';sv.load();let want=0,have=-1,on=0;
-const goal=()=>{const r=box.getBoundingClientRect(),h=innerHeight,p=innerWidth<760?(h*.9-r.top)/(r.height*.75):(h*.12-r.top)/Math.max(1,r.height-h*.78);return Math.max(0,Math.min(1,p))};
+const goal=()=>{const r=box.getBoundingClientRect(),h=innerHeight,p=innerWidth<760?(h*.9-r.top)/(r.height*.75):(h*.7-r.top)/Math.max(1,r.height);return Math.max(0,Math.min(1,p))};
 const step=()=>{const d=sv.duration||5;want+=(goal()-want)*.18;const t=Math.min(d-.05,want*(d-.05));if(!sv.seeking&&Math.abs(t-have)>.02){sv.currentTime=t;have=t}if(Math.abs(goal()-want)>.002||sv.seeking)requestAnimationFrame(step);else on=0};
 const go=()=>{if(!on&&sv.readyState>0){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});sv.addEventListener('loadedmetadata',()=>{want=goal();go()})}}
 /* steam: soft strands that rise and curl above the coffee */
