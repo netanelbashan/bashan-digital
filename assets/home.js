@@ -40,3 +40,21 @@ if(!calm)new IntersectionObserver(x=>{const v=x[0].isIntersecting&&!stopped;if(v
 {const cp=$('#cmp'),head=$('.why h2'),end0=()=>innerWidth<760?-25:58;let a=end0()-250,va=0,on1=0,t0=0,prev=0,lock=0;const turn=()=>cp.style.setProperty('--a',a.toFixed(2)+'deg');
 if(!calm){turn();const run=now=>{if(!on1)return;if(stopped){on1=0;a=end0();va=0;turn();return}const dt=Math.min(.033,(now-prev)/1000||.016);prev=now;const t=(now-t0)/1000,b=head.getBoundingClientRect(),q=cp.getBoundingClientRect(),near=b.top<innerHeight*.62&&q.top+q.height/2<innerHeight*.74;if(near&&t>1.1)lock=1;const e=end0(),goal=lock?e+Math.sin(t*1.7)*1.1:e-150+Math.sin(t*1.5)*95+Math.sin(t*3.7)*28,k=lock?13:9,z=lock?2.1:2.6;va+=((goal-a)*k-va*z)*dt;a+=va*dt;turn();requestAnimationFrame(run)};
 new IntersectionObserver(x=>{const v=x[0].isIntersecting;if(v&&stopped){a=end0();turn()}else if(v&&!on1){on1=1;t0=prev=performance.now();requestAnimationFrame(run)}else if(!v){on1=0;if(cp.getBoundingClientRect().top>0){lock=0;a=end0()-250;va=0;turn()}}},{rootMargin:'-4% 0px'}).observe(cp)}}
+/* hero: an idea becomes a website. One clock moves through the stages; it stops when the hero is off screen, and waits if a video is still loading */
+{const h=$('.hero'),R=h.querySelector('.hv.r'),L=h.querySelector('.hv.l'),V=[R,L],bg=v;let hs=-1;
+const seen=()=>hs<.7&&!d.hidden;
+const picture=()=>{h.classList.add('still');V.forEach(x=>{if(!x.isConnected)return;const i=new Image;i.alt='';i.className=x.className;i.src=x.dataset.p;x.replaceWith(i)})};
+let live=!calm&&!shot,t=0,k=0,last=0,wait=0,on=0;
+const RATE=1.3,add=(...c)=>()=>h.classList.add(...c),start=(x,c)=>()=>{x.playbackRate=RATE;x.play().then(()=>h.classList.add(c)).catch(e=>{if(e.name==='NotAllowedError'&&live){live=0;picture()}else if(e.name==='AbortError')h.classList.add(c)})};
+/* seconds: the paint arrives, art fills the screen, the mesh arrives, code builds the site, the result */
+const S=[[.3,start(R,'wr')],[1,add('la')],[2.3,()=>{R.playbackRate=1;h.classList.add('art')}],[6.1,start(L,'wl')],[6.7,add('lt')],[7.6,()=>{L.playbackRate=1;h.classList.add('tech')}],[11.6,add('done')],[16.3,add('out')],[17.2,()=>{V.forEach(x=>{x.pause();x.currentTime=0});h.classList.remove('wr','la','art','wl','lt','tech','done','out');t=0;k=-1}]];
+const busy=()=>V.some((x,i)=>h.classList.contains(i?'wl':'wr')&&!x.ended&&x.readyState<3);
+const tick=now=>{if(!live||!seen()){on=0;V.forEach(x=>x.pause());return}const dt=Math.min(.1,(now-last)/1000);last=now;
+if((k===0&&t>.25&&R.readyState<3||busy())&&wait<5)wait+=dt;else{t+=dt;if(k<S.length&&t>=S[k][0]){wait=0;S[k][1]();k++}}requestAnimationFrame(tick)};
+const go=()=>{if(live&&!on&&seen()){on=1;last=performance.now();V.forEach((x,i)=>{if(h.classList.contains(i?'wl':'wr')&&!x.ended)x.play().catch(()=>{})});requestAnimationFrame(tick)}};
+/* while the hero covers the screen, the background video behind it rests */
+const back=()=>{if(calm||stopped||!bg.isConnected||d.hidden)return;if(hs<.06)bg.pause();else if(bg.paused)bg.play().catch(()=>{})};
+const move=()=>{const n=Math.min(1,scrollY/innerHeight);if(n!==hs){hs=n;h.style.setProperty('--hs',n.toFixed(3));back();go()}};
+addEventListener('scroll',move,{passive:true});addEventListener('resize',move);d.addEventListener('visibilitychange',()=>{setTimeout(back,50);go()});bg.addEventListener('playing',back);
+if(!live)picture();else{V.forEach(x=>{x.removeAttribute('poster');x.src=innerWidth<760?x.dataset.m:x.dataset.d;x.preload='auto';x.load();let again=1;x.addEventListener('error',()=>{if(again){again=0;const at=x.currentTime;x.load();x.currentTime=at;if(on)x.play().catch(()=>{})}else if(live){live=0;picture()}})})}
+move();if(r.classList.contains('intro')){const l=live;live=0;addEventListener('introdone',()=>{live=l;go()},{once:true})}}
