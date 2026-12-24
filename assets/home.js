@@ -19,7 +19,7 @@ const skip=()=>{if(!skipAt)skipAt=performance.now()};['pointerdown','keydown','w
 window.__intro=t=>{done=1;draw(t)};requestAnimationFrame(loop)}else box.remove()}
 /* how a site is born: scrolling drives the film, each stage rests for a moment */
 {const sec=$('#born'),v=sec&&sec.querySelector('.bvid'),steps=sec?[...sec.querySelectorAll('.bsteps li')]:[],ol=sec&&sec.querySelector('.bsteps');
-if(sec&&calm){d.body.classList.add('calm-born');steps.forEach(l=>l.classList.add('on'))}else if(sec){let want=0,have=-1,on=0;new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){v.src=innerWidth<760&&v.dataset.m?v.dataset.m:v.dataset.d;v.preload='auto';v.load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);const HOLD=.16;
+if(sec&&calm){d.body.classList.add('calm-born');steps.forEach(l=>l.classList.add('on'))}else if(sec){let want=0,have=-1,on=0;new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){v.poster=v.dataset.still;v.src=innerWidth<760&&v.dataset.m?v.dataset.m:v.dataset.d;v.preload='auto';v.load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);const HOLD=.16;
 const raw=()=>{const r=sec.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))};
 const stage=p=>{const s=p*3,i=Math.min(2,Math.floor(s)),f=s-i,u=Math.max(0,Math.min(1,(f-HOLD)/(1-2*HOLD)));return i+u*u*(3-2*u)};
 const paint=s=>{if(d.body.classList.contains('calm-born'))return;const n=Math.round(s);steps.forEach((l,i)=>{l.classList.toggle('on',i<=n);l.classList.toggle('cur',i===n)});ol.style.setProperty('--bp',(s/3).toFixed(3));sec.classList.toggle('done',s>2.97)};
@@ -28,7 +28,7 @@ const go=()=>{if(!on){on=1;requestAnimationFrame(step)}};addEventListener('scrol
 /* a film that fails is loaded once more; if it fails again, the four still pictures take its place */
 let again=1;v.addEventListener('error',()=>{have=-1;if(again){again=0;setTimeout(()=>v.load(),300)}else{d.body.classList.add('calm-born');steps.forEach(l=>l.classList.add('on'))}});paint(0);go()}}
 /* the glass logo turns as the list scrolls past it */
-{const sv=$('.spin'),box=$('.meet');if(!calm&&sv){sv.src=innerWidth<760&&sv.dataset.m?sv.dataset.m:sv.dataset.d;sv.preload='auto';sv.load();let want=0,have=-1,on=0;
+{const sv=$('.spin'),box=$('.meet');if(!calm&&sv){new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){sv.src=innerWidth<760&&sv.dataset.m?sv.dataset.m:sv.dataset.d;sv.preload='auto';sv.load();o.disconnect()}},{rootMargin:'120% 0px'}).observe(box);let want=0,have=-1,on=0;
 const goal=()=>{const r=box.getBoundingClientRect(),h=innerHeight,p=innerWidth<760?(h*.9-r.top)/(r.height*.75):(h*.7-r.top)/Math.max(1,r.height);return Math.max(0,Math.min(1,p))};
 const step=()=>{const d=sv.duration||5;want+=(goal()-want)*.18;const t=Math.min(d-.05,want*(d-.05));if(!sv.seeking&&Math.abs(t-have)>.02){sv.currentTime=t;have=t}if(Math.abs(goal()-want)>.002||sv.seeking)requestAnimationFrame(step);else on=0};
 const go=()=>{if(!on&&sv.readyState>0){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});sv.addEventListener('loadedmetadata',()=>{want=goal();go()});
@@ -45,7 +45,7 @@ if(!calm)new IntersectionObserver(x=>{const v=x[0].isIntersecting&&!stopped;if(v
 if(!calm){turn();const run=now=>{if(!on1)return;if(stopped){on1=0;a=end0();va=0;turn();return}const dt=Math.min(.033,(now-prev)/1000||.016);prev=now;const t=(now-t0)/1000,b=head.getBoundingClientRect(),q=cp.getBoundingClientRect(),near=b.top<innerHeight*.62&&q.top+q.height/2<innerHeight*.74;if(near&&t>1.1)lock=1;const e=end0(),goal=lock?e+Math.sin(t*1.7)*1.1:e-150+Math.sin(t*1.5)*95+Math.sin(t*3.7)*28,k=lock?13:9,z=lock?2.1:2.6;va+=((goal-a)*k-va*z)*dt;a+=va*dt;turn();requestAnimationFrame(run)};
 new IntersectionObserver(x=>{const v=x[0].isIntersecting;if(v&&stopped){a=end0();turn()}else if(v&&!on1){on1=1;t0=prev=performance.now();requestAnimationFrame(run)}else if(!v){on1=0;if(cp.getBoundingClientRect().top>0){lock=0;a=end0()-250;va=0;turn()}}},{rootMargin:'-4% 0px'}).observe(cp)}}
 /* hero: an idea becomes a website. One clock moves through the stages; it stops when the hero is off screen, and waits if a video is still loading */
-{const h=$('.hero'),R=h.querySelector('.hv.r'),L=h.querySelector('.hv.l'),V=[R,L],bg=v;let hs=-1;
+{const h=$('.hero'),R=h.querySelector('.hv.r'),L=h.querySelector('.hv.l'),V=[R,L],bg=v;let hs=-1,failed=0;
 const seen=()=>hs<.7&&!d.hidden;
 const picture=()=>{h.classList.add('still');V.forEach(x=>{if(!x.isConnected)return;const i=new Image;i.alt='';i.className=x.className;i.src=x.dataset.p;x.replaceWith(i)})};
 let live=!calm&&!shot,t=0,k=0,last=0,wait=0,on=0;
@@ -58,7 +58,8 @@ if((k===0&&t>.15&&R.readyState<3||busy())&&wait<5)wait+=dt;else{t+=dt;if(k<S.len
 const go=()=>{if(live&&!on&&seen()){on=1;last=performance.now();V.forEach((x,i)=>{if(h.classList.contains(i?'wl':'wr')&&!x.ended)x.play().catch(()=>{})});requestAnimationFrame(tick)}};
 /* while the hero covers the screen, the background video behind it rests */
 const back=()=>{if(calm||stopped||!bg.isConnected||d.hidden)return;if(hs<.06)bg.pause();else if(bg.paused)bg.play().catch(()=>{})};
-const move=()=>{const n=Math.min(1,scrollY/innerHeight);if(n!==hs){hs=n;h.style.setProperty('--hs',n.toFixed(3));back();go()}};
+/* the background film is fetched at the first scroll, not before */
+const move=()=>{const n=Math.min(1,scrollY/innerHeight);if(n>0&&bg.preload==='none'&&!calm&&bg.isConnected){bg.preload='auto';bg.load()}if(n!==hs){hs=n;h.style.setProperty('--hs',n.toFixed(3));back();go()}};
 addEventListener('scroll',move,{passive:true});addEventListener('resize',move);d.addEventListener('visibilitychange',()=>{setTimeout(back,50);go()});bg.addEventListener('playing',back);
-if(!live)picture();else{V.forEach(x=>{x.removeAttribute('poster');x.src=innerWidth<760?x.dataset.m:x.dataset.d;x.preload='auto';x.load();let again=1;x.addEventListener('error',()=>{if(again){again=0;const at=x.currentTime;x.load();x.currentTime=at;if(on)x.play().catch(()=>{})}else if(live){live=0;picture()}})})}
-move();if(r.classList.contains('intro')){const l=live;live=0;addEventListener('introdone',()=>{live=l;go()},{once:true})}}
+if(!live)picture();else{V.forEach(x=>{x.removeAttribute('poster');x.src=innerWidth<760?x.dataset.m:x.dataset.d;x.preload='auto';x.load();let again=1;x.addEventListener('error',()=>{if(again){again=0;const at=x.currentTime;x.load();x.currentTime=at;if(on)x.play().catch(()=>{})}else{failed=1;if(live){live=0;picture()}}})})}
+move();if(r.classList.contains('intro')){const l=live;live=0;addEventListener('introdone',()=>{if(failed)picture();else{live=l;go()}},{once:true})}}

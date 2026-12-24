@@ -1,5 +1,5 @@
 const d=document,r=d.documentElement,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)],v=$('#v'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,shot=location.hash.includes('shot');
-let stopped=calm;const still=()=>{const i=new Image;i.alt='';i.src=v.poster;v.replaceWith(i)};v.addEventListener('error',still);v.querySelector('source:last-of-type').addEventListener('error',still);const play=()=>{if(!stopped)v.play().catch(()=>{})};
+let stopped=calm;const still=()=>{const i=new Image;i.alt='';i.src=v.poster;v.replaceWith(i)};v.addEventListener('error',still);v.querySelector('source:last-of-type').addEventListener('error',still);const play=()=>{if(!stopped&&!($('.hero')&&scrollY<innerHeight*.06))v.play().catch(()=>{})};
 if(calm){v.querySelectorAll('source').forEach(s=>s.remove());v.load()}else{play();d.addEventListener('visibilitychange',()=>d.hidden?v.pause():play());if(!shot){if(r.classList.contains('intro'))addEventListener('introdone',()=>d.body.classList.add('go'),{once:true});else if($('.hero'))d.body.classList.add('go')}}
 const menu=$('#menu');$('#mb').onclick=()=>menu.showModal();$('#mx').onclick=()=>menu.close();menu.addEventListener('click',e=>{if(e.target.closest('nav a'))menu.close()});
 const EN=r.lang==='en',HOME=!!$('.hero'),path=$('#path'),end=HOME?$('#end'):null;let tick=0;function on(){tick=0;const y=scrollY,h=innerHeight,a=Math.min(1,Math.max(0,(y-h*.12)/(h*.62))),b=end?end.getBoundingClientRect().top:1e6,back=Math.min(1,Math.max(0,(h*.75-b)/(h*.7)));r.style.setProperty('--v',(HOME?a*(1-back)*.76:.78+a*.1).toFixed(3));r.style.setProperty('--sh',(Math.min(1,y/h)*(1-back)).toFixed(3));d.body.classList.toggle('scrolled',y>h*.25);
@@ -44,9 +44,9 @@ function tick(now){let mv=0;const f=(o,t,s)=>{o.x+=(t.x-o.x)*s;o.y+=(t.y-o.y)*s;
 })()
 {const f=document.getElementById('meet');if(f){const EN=document.documentElement.lang==='en',e1=document.getElementById('e1'),e2=document.getElementById('e2'),sent=document.getElementById('sent'),name=f.elements.name;
 name.addEventListener('input',()=>{e1.textContent='';name.removeAttribute('aria-invalid')});f.addEventListener('change',e=>{if(e.target.name==='need')e2.textContent=''});
-f.addEventListener('submit',e=>{e.preventDefault();const n=name.value.trim(),need=f.elements.need.value,more=f.elements.more.value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();sent.hidden=true;const n=name.value.trim(),need=f.elements.need.value,more=f.elements.more.value.trim();
 e1.textContent=n?'':EN?'Please write your name, so we know who to reply to.':'כתבו שם, כדי שנדע למי לחזור.';n?name.removeAttribute('aria-invalid'):name.setAttribute('aria-invalid','true');
 e2.textContent=need?'':EN?'Choose one. “Not sure yet” is fine too.':'בחרו אפשרות אחת. גם "עוד לא יודעים" זו תשובה.';
 if(!n){name.focus();return}if(!need){f.querySelector('[name=need]').focus();return}
 const t=EN?`Hi, my name is ${n} and I found you through the website.\nWhat the business needs: ${need}.${more?'\n'+more:''}\nI would like to set up an intro meeting.`:`היי, קוראים לי ${n} והגעתי מהאתר.\nמה העסק צריך: ${need}.${more?'\n'+more:''}\nאשמח לתאם פגישת היכרות.`;
-const u='https://wa.me/972534986768?text='+encodeURIComponent(t);sent.querySelector('a').href=u;sent.hidden=false;window.open(u,'_blank','noopener')})}}
+const u='https://wa.me/972534986768?text='+encodeURIComponent(t);sent.querySelector('a').href=u;sent.hidden=false;sent.focus({preventScroll:true});sent.scrollIntoView({block:'nearest'});window.open(u,'_blank','noopener')})}}
