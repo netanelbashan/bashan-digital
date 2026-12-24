@@ -230,7 +230,9 @@ html{scroll-padding-top:100px}
 .fin{display:flex;justify-content:space-between;align-items:end;gap:36px 60px;flex-wrap:wrap}.fin h2{max-width:9em}
 /* one project */
 .case .ph h1{font-size:clamp(3.1rem,10.4vw,12.4rem)}.case .ph .tag{font-size:var(--body);margin-bottom:18px}
-.wide{padding-top:0;padding-bottom:0}.wide .glass img{aspect-ratio:1280/760;object-fit:cover;object-position:top}
+/* the pictures of a client site open the site itself */
+.shot{display:block;border-radius:4px}.phone .shot{border-radius:26px}.glass:has(.shot):hover{border-color:var(--brass)}.phone{transition:box-shadow var(--lift)}.phone:hover{box-shadow:0 0 0 2px var(--brass),0 40px 80px #000c}
+.wide{padding-top:0;padding-bottom:0}.wide>.more{display:inline-block;margin-top:clamp(16px,1.6vw,26px)}.wide .glass img{aspect-ratio:1280/760;object-fit:cover;object-position:top}
 .need{display:grid;grid-template-columns:1fr 2fr;gap:24px clamp(30px,6vw,110px)}.need h2{font-size:var(--sub);color:var(--brass);padding-top:.35em}.need p{font-size:clamp(1.45rem,2.7vw,2.9rem);line-height:1.38}
 .look{padding-top:0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end;row-gap:34px}
 .look .d1{grid-column:1/11;grid-row:1}.look .ph1{grid-column:10/13;grid-row:1;z-index:2;margin-bottom:-9%}
