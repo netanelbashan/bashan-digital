@@ -181,6 +181,8 @@ form .bt{border:0;cursor:pointer;font-family:inherit;width:100%}form .nt{font-si
 /* touch: no hover state left behind after a tap */
 html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::selection{background:var(--brass);color:var(--night)}
 @media(hover:none){.bt:hover,.kinds li:hover .ic{transform:none!important;box-shadow:none}.bt.g:hover{box-shadow:inset 0 0 0 1px #FAF2E780}.kinds li:hover,.nextp:hover{padding-inline-start:0;background:none}.bt:active{transform:translateY(1px)!important}}
+/* founders' portraits: fixed in the frame, bottom edge melts into the ground colour */
+.pic.por img{top:0;height:100%;object-position:50% 100%}.pic.por::after{inset:70% 0 0;background:linear-gradient(#07191c00,#07191cf2 88%,#07191c)}
 
 /* English only: the picture is mirrored too, so "Art" still stands on the paint */
 .bg :is(video,img),.stairs,.cmp{scale:-1 1}
