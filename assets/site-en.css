@@ -219,13 +219,15 @@ html{scroll-padding-top:100px}
 .glass img{width:100%;height:auto;border-radius:4px}
 /* works: three rooms, the picture changes side */
 .rows{padding-top:0;display:grid;gap:clamp(80px,10vw,170px)}
-.row{display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(26px,4.4vw,84px);align-items:end}
-.row:nth-child(even){grid-template-columns:1fr 1.45fr}.row:nth-child(even) .glass{order:2}
+/* a large screen, a small phone over its corner, and the words beside the phone. sides change row by row */
+.row{display:block}.pair{position:relative;padding-inline-end:16%}.pair .phone{position:absolute;inset-inline-end:0;bottom:-11%;width:18%;padding:clamp(5px,.5vw,8px);border-radius:clamp(16px,2vw,32px)}.pair .phone img{border-radius:clamp(12px,1.6vw,26px)}
+.say{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:clamp(24px,3vw,56px);padding-top:clamp(20px,2vw,34px);padding-inline-end:23%}.say .tag,.say h2,.say>p{grid-column:1}.say .more{grid-column:2;grid-row:3}
+.row:nth-child(even) .pair{padding-inline:16% 0}.row:nth-child(even) .phone{inset-inline:0 auto}.row:nth-child(even) .say{padding-inline:23% 0}
 .row h2{font-size:clamp(2.3rem,4.6vw,5.2rem);transition:color var(--lift)}.row:hover h2{color:var(--brass)}
-.row p{margin-top:14px;font-size:var(--lead);line-height:1.45}.row .tag{font-size:var(--tiny);margin:0 0 14px}.row .more{display:inline-block;margin-top:24px}
+.row p{margin-top:14px;font-size:var(--lead);line-height:1.45}.row .tag{font-size:var(--tiny);margin:0 0 14px}.row .more{margin-top:14px}
 .row:hover .glass{border-color:var(--brass)}
 .row:is(:hover,:focus-visible) .win img{transform:translateY(calc(-100% + 100cqh));transition:transform var(--dur,9s) cubic-bezier(.45,0,.4,1)}
-.others{padding-top:0}.others .demos{margin-top:0}.others .dh h2{font-size:var(--title)}
+
 /* closing call */
 .fin{display:flex;justify-content:space-between;align-items:end;gap:36px 60px;flex-wrap:wrap}.fin h2{max-width:9em}
 /* one project */
@@ -272,7 +274,7 @@ form .bt{border:0;cursor:pointer;font-family:inherit;width:100%}form .nt{font-si
 .pic span:empty{display:none}
 @media(max-width:1000px){.faq{grid-template-columns:1fr}.stg tbody th{width:34%}}
 @media(max-width:760px){.ph{padding-top:120px}.ph h1{font-size:24vw}.case .ph h1{font-size:min(17vw,5.4rem)}.srv h1{font-size:14.4vw}
-.row,.row:nth-child(even){grid-template-columns:1fr;gap:22px}.row:nth-child(even) .glass{order:0}.need,.got,.band .sec{grid-template-columns:1fr}
+.row:nth-child(n) .pair{padding-inline:0}.pair .phone{width:27%;bottom:auto;top:73%}.row:nth-child(odd) .phone{inset-inline-end:10px}.row:nth-child(even) .phone{inset-inline-start:10px}.row .say{display:block;min-height:54vw;padding-top:18px;padding-inline-end:36%}.row:nth-child(even) .say{padding-inline:36% 0}.row .more{display:inline-block}.need,.got,.band .sec{grid-template-columns:1fr}
 .look{row-gap:28px}.look .d1,.look .d2,.look .txt{grid-column:1/13;grid-row:auto}.look .ph1{grid-column:4/11;grid-row:auto;margin:0}.wide .glass img{aspect-ratio:1280/828}
 .quad{grid-template-columns:1fr}.quad li:nth-child(n){padding:30px 0;border-top:1px solid var(--line)}.quad::before,.quad::after,.quad .mk{display:none}
 .stg thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stg :is(table,tbody,tr,th,td){display:block;width:auto!important}.stg tr{border-top:1px solid var(--line);padding:20px 0}.stg tr:last-child{border-bottom:1px solid var(--line)}.stg tbody :is(th,td),.stg tr:last-child :is(th,td){border:0;padding:0}.stg tbody th{font-size:1.75rem;margin-bottom:8px}.stg td:last-child{margin-top:6px;color:var(--brass)}
