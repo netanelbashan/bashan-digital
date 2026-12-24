@@ -76,6 +76,10 @@ footer{background:#07191c;padding:44px var(--m) 84px;display:flex;justify-conten
 .bstills{display:none}
 html:not(.js) .born,.calm-born .born{height:auto}html:not(.js) .bstick,.calm-born .bstick{position:relative;height:auto;padding:var(--s6) var(--m) var(--s5);overflow:visible}html:not(.js) .bframe,.calm-born .bframe,html:not(.js) .bstick::before,.calm-born .bstick::before,html:not(.js) .bstick::after,.calm-born .bstick::after{display:none}html:not(.js) .bhead,.calm-born .bhead,html:not(.js) .bsteps,.calm-born .bsteps{position:relative;top:auto;bottom:auto;left:auto;right:auto}html:not(.js) .bsteps li,.calm-born .bsteps li{opacity:1}html:not(.js) .bstills,.calm-born .bstills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px auto 60px;max-width:1300px}.bstills img{width:100%;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
 @media(max-width:760px){.born{height:300svh}.bframe{width:104vw;top:44%;-webkit-mask:none;mask:none}.breal{left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh)}.bhead{top:max(9svh,76px)}.bhead h2{font-size:1.3rem}.bsteps{grid-template-columns:repeat(4,1fr);gap:8px}.bsteps span{display:none}.bsteps li:nth-child(n+3) span{right:auto;left:0}.bsteps li.cur span{display:block;position:absolute;top:100%;right:0;width:max-content;max-width:calc(100vw - 40px);margin-top:8px}.bsteps li.cur:nth-child(n+3) span{right:auto;left:0}.bsteps b{font-size:1.05rem}.bsteps{bottom:max(15svh,90px)}html:not(.js) .bstills,.calm-born .bstills{grid-template-columns:1fr 1fr}}
+/* a phone on its side: the headline stands beside the film, not on it */
+@media(max-height:480px) and (orientation:landscape){.bframe{width:min(54vw,112svh);left:34%;top:49%}.bhead{top:32svh;left:auto;width:32vw;text-align:start}.bhead h2{font-size:min(4.4vw,11svh);line-height:1.1}.bsteps{bottom:14px;padding-top:24px}.bsteps li::before{top:-24px}.bsteps span{display:none}.bsteps b{font-size:1.05rem}}
+/* phones: the film is large and runs off the right edge, so the drawing can be read */
+@media(max-width:760px) and (orientation:portrait){.bframe{--fw:min(142vw,72svh);width:var(--fw);left:calc(5vw - var(--fw)*.058);translate:0 -50%;top:47%}.bhead{top:max(11.5svh,84px)}.bhead h2{font-size:min(11vw,5svh);line-height:1.05}.bk{font-size:var(--body)}.bsteps{bottom:max(17.5svh,112px)}.bsteps b{font-size:1.15rem}.bframe{overflow:hidden}.bsteps li.cur:nth-child(n) span{font-size:var(--body);margin-top:10px;left:auto;right:0}.bsteps li.cur:nth-child(2) span{right:calc(-100% - 8px)}.bsteps li.cur:nth-child(3) span{right:calc(-200% - 16px)}.bsteps li.cur:nth-child(4) span{right:calc(-300% - 24px)}html:not(.js) .bsteps,.calm-born .bsteps{margin:34px 0 0}html:not(.js) .bstills,.calm-born .bstills{margin-top:64px}}
 /* home: closer sections, so the page has a rhythm */
 .hero~.sec{padding-block:clamp(64px,8vw,136px)}.hero~.why{padding-top:clamp(84px,10vw,170px)}.hero~.sec .top{margin-bottom:clamp(28px,3.4vw,60px)}.hero~.sec .demos{margin-top:clamp(56px,5.6vw,96px)}
 @media(min-width:761px){.hero~.sec .up{margin-top:clamp(36px,4vw,72px)}.hero~.sec .up li{min-height:calc(clamp(150px,11.4vw,220px) + var(--n)*44px)}}
@@ -119,6 +123,9 @@ footer{align-items:center}footer .stp{width:104px;animation:turn 40s linear infi
 @media(max-width:1100px) and (min-width:761px){.path{grid-template-columns:repeat(7,1fr);gap:10px}.path span{display:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* very small phones: a little less of everything around the film */
+@media(max-width:760px) and (max-height:620px) and (orientation:portrait){.bframe{--fw:min(142vw,62svh);top:45%}.bhead{top:76px}.bsteps{bottom:124px}.bsteps li.cur:nth-child(n) span{font-size:15px;line-height:1.3;margin-top:4px}}
+
 /* ---------- hero: an idea becomes a website, inside a laptop ----------
    With no script, or with reduced motion, this is the finished picture (stage 4).
    Physical sides are for Hebrew; build.py mirrors them for English. */
@@ -274,12 +281,14 @@ html{scroll-padding-top:100px}
 .stg .bit{margin-top:26px}
 .band{background:var(--brass);color:var(--night)}.band .sec{padding-block:clamp(70px,8.6vw,150px);display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(30px,6vw,110px)}
 html:not(.js) .band .sec{background:none}
-.band .lead{margin-top:24px}.band .sm{margin-top:18px;max-width:30em}.band ol{list-style:none;}.band li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid #10282a59;font-size:var(--lead);font-weight:600;line-height:1.35}.band li:last-child{border-bottom:1px solid #10282a59}
+.band .from{margin-top:26px;font-weight:600;font-size:var(--lead);line-height:1.2}.band .from i{font-style:normal;font-size:.5em;letter-spacing:0;margin-inline-end:.08em}.band .from b{display:block;font:700 clamp(4.2rem,9.4vw,10rem)/1 var(--head);letter-spacing:-.02em;margin-top:6px}.band .lead{margin-top:24px}.band .sm{margin-top:18px;max-width:30em}.band ol{list-style:none;}.band li{display:flex;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid #10282a59;font-size:var(--lead);font-weight:600;line-height:1.35}.band li:last-child{border-bottom:1px solid #10282a59}
 .band .bt{background:var(--night);color:var(--cream);margin-top:34px}.band .bt:hover{transform:translateY(-3px);background:#1c595d}.band :focus-visible{outline-color:var(--night)!important}
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:40px clamp(30px,6vw,110px)}.faq h2{font-size:var(--title)}.faq .bit{margin-top:22px}.faq .bit a{padding:12px 0}.faq dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,70px) clamp(28px,3.6vw,64px)}.faq dt{font:700 clamp(1.25rem,1.7vw,1.8rem)/1.25 var(--head);letter-spacing:-.01em;margin-bottom:10px}.faq dd{margin:0}
 /* the meeting: everything in one screen */
 .mt{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;gap:40px clamp(34px,6vw,120px);align-items:center;padding-top:max(13svh,104px);padding-bottom:7svh}
-.mt h1{font-size:clamp(2.9rem,min(7.4vw,14.5svh),8.6rem);line-height:1;text-wrap:balance}.mt .lead{margin-top:24px;max-width:24em}.mt .bit{margin-top:26px}
+.mt h1{font-size:clamp(2.9rem,min(7.4vw,14.5svh),8.6rem);line-height:1;text-wrap:balance}.mt .lead{margin-top:24px;max-width:24em}.mt .bit{margin-top:16px;font-weight:600}
+/* who will be on the Zoom call: two windows, brass for design and teal for development */
+.call{display:flex;gap:10px;margin-top:clamp(22px,3.4svh,36px);max-width:420px}.call div{flex:1}.call i{display:flex;align-items:flex-end;aspect-ratio:1/.92;overflow:hidden;border-radius:12px;background:#EBC071}.call .t i{background:#1C595D}.call img{display:block;width:100%;height:auto}.call p{margin:8px 0 0;font-size:var(--tiny);line-height:1.4}
 form{background:#0c2b2fd9;border-top:2px solid var(--brass);padding:clamp(22px,2.6vw,46px);display:grid;gap:clamp(16px,2.4svh,26px)}
 form :is(input,textarea){font:inherit;color:inherit;background:#07191c;border:1px solid #FAF2E78c;border-radius:var(--cut);padding:14px 18px;min-height:56px;width:100%;transition:border-color var(--lift),box-shadow var(--lift)}form textarea{resize:vertical;min-height:88px;display:block}form :is(input,textarea):hover{border-color:var(--cream)}form :is(input,textarea):focus{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}form [aria-invalid=true]{border-color:var(--error);box-shadow:0 0 0 1px var(--error)}
 form label.f{display:grid;gap:8px;font-weight:600}form label.f :is(input,textarea){font-weight:400}form small{font-size:var(--tiny);font-weight:400;color:var(--soft)}.err{color:var(--error);font-weight:600;font-size:var(--tiny)}.err:empty{display:none}
@@ -298,6 +307,12 @@ form .bt{border:0;cursor:pointer;font-family:inherit;width:100%}form .nt{font-si
 .stg thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stg :is(table,tbody,tr,th,td){display:block;width:auto!important}.stg tr{border-top:1px solid var(--line);padding:20px 0}.stg tr:last-child{border-bottom:1px solid var(--line)}.stg tbody :is(th,td),.stg tr:last-child :is(th,td){border:0;padding:0}.stg tbody th{font-size:1.75rem;margin-bottom:8px}.stg td:last-child{margin-top:6px;color:var(--brass)}
 .faq dl{grid-template-columns:1fr}.mt{grid-template-columns:1fr;padding-top:112px;gap:30px}.mt h1{font-size:13.6vw}.mt .bit{margin-top:16px}.then ol{grid-template-columns:1fr}.then li:nth-child(n){margin-top:0}.then li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding-top:18px}.then li b{font-size:5.4rem;margin:0;min-width:.7em}
 .fin .bt{width:100%;text-align:center}.fin>div{width:100%}}
+/* phones: the way to reach us stays in view */
+.cta{display:none}
+@media(max-width:760px){html{scroll-padding-bottom:92px}.js .cta{position:fixed;z-index:14;inset:auto 0 0;display:flex;gap:10px;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:#07191ceb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 -1px 0 var(--line);visibility:hidden;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}.js .cta.on{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.cta .bt{padding:15px 14px}.cta .g{display:flex;align-items:center;gap:8px}.cta .ic{width:22px}
+.call{max-width:none}.call i{aspect-ratio:1/.94}.mt .lead{margin-top:16px}}
+@media(max-width:374px){.cta .bt{padding-inline:12px}.cta .g{padding-inline:15px}.cta .g span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(prefers-reduced-motion:reduce){.js .cta,.js .cta.on{transition:none}}
 /* touch: no hover state left behind after a tap */
 html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::selection{background:var(--brass);color:var(--night)}
 @media(hover:none){.bt:hover,.kinds li:hover .ic{transform:none!important;box-shadow:none}.bt.g:hover{box-shadow:inset 0 0 0 1px #FAF2E780}.kinds li:hover,.nextp:hover{padding-inline-start:0;background:none}.bt:active{transform:translateY(1px)!important}}

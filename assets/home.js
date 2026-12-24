@@ -22,14 +22,18 @@ window.__intro=t=>{done=1;draw(t)};requestAnimationFrame(loop)}else box.remove()
 if(sec&&calm){d.body.classList.add('calm-born');steps.forEach(l=>l.classList.add('on'))}else if(sec){let want=0,have=-1,on=0;new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){v.src=innerWidth<760&&v.dataset.m?v.dataset.m:v.dataset.d;v.preload='auto';v.load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);const HOLD=.16;
 const raw=()=>{const r=sec.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))};
 const stage=p=>{const s=p*3,i=Math.min(2,Math.floor(s)),f=s-i,u=Math.max(0,Math.min(1,(f-HOLD)/(1-2*HOLD)));return i+u*u*(3-2*u)};
-const paint=s=>{const n=Math.round(s);steps.forEach((l,i)=>{l.classList.toggle('on',i<=n);l.classList.toggle('cur',i===n)});ol.style.setProperty('--bp',(s/3).toFixed(3));sec.classList.toggle('done',s>2.97)};
+const paint=s=>{if(d.body.classList.contains('calm-born'))return;const n=Math.round(s);steps.forEach((l,i)=>{l.classList.toggle('on',i<=n);l.classList.toggle('cur',i===n)});ol.style.setProperty('--bp',(s/3).toFixed(3));sec.classList.toggle('done',s>2.97)};
 const step=()=>{const g=stage(raw());want+=(g-want)*.2;paint(want);const dur=v.duration||15,t=Math.min(dur-.04,want/3*(dur-.04));if(v.readyState>0&&!v.seeking&&Math.abs(t-have)>.02){v.currentTime=t;have=t}if(Math.abs(g-want)>.002||v.seeking)requestAnimationFrame(step);else on=0};
-const go=()=>{if(!on){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});v.addEventListener('loadedmetadata',go);paint(0);go()}}
+const go=()=>{if(!on){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});v.addEventListener('loadedmetadata',go);
+/* a film that fails is loaded once more; if it fails again, the four still pictures take its place */
+let again=1;v.addEventListener('error',()=>{have=-1;if(again){again=0;setTimeout(()=>v.load(),300)}else{d.body.classList.add('calm-born');steps.forEach(l=>l.classList.add('on'))}});paint(0);go()}}
 /* the glass logo turns as the list scrolls past it */
 {const sv=$('.spin'),box=$('.meet');if(!calm&&sv){sv.src=innerWidth<760&&sv.dataset.m?sv.dataset.m:sv.dataset.d;sv.preload='auto';sv.load();let want=0,have=-1,on=0;
 const goal=()=>{const r=box.getBoundingClientRect(),h=innerHeight,p=innerWidth<760?(h*.9-r.top)/(r.height*.75):(h*.7-r.top)/Math.max(1,r.height);return Math.max(0,Math.min(1,p))};
 const step=()=>{const d=sv.duration||5;want+=(goal()-want)*.18;const t=Math.min(d-.05,want*(d-.05));if(!sv.seeking&&Math.abs(t-have)>.02){sv.currentTime=t;have=t}if(Math.abs(goal()-want)>.002||sv.seeking)requestAnimationFrame(step);else on=0};
-const go=()=>{if(!on&&sv.readyState>0){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});sv.addEventListener('loadedmetadata',()=>{want=goal();go()})}}
+const go=()=>{if(!on&&sv.readyState>0){on=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});sv.addEventListener('loadedmetadata',()=>{want=goal();go()});
+/* if the film cannot play, the still picture takes its place */
+let again=1;sv.addEventListener('error',()=>{have=-1;if(again){again=0;setTimeout(()=>sv.load(),300);return}const i=new Image;i.alt=sv.getAttribute('aria-label')||'';i.className='spin';i.src=sv.poster;i.style.translate=sv.style.translate;sv.replaceWith(i)})}}
 /* steam: soft strands that rise and curl above the coffee */
 {const cv=$('.steam'),g=cv.getContext('2d');let W=0,H=0,on=0,t0=performance.now();const S=[{x:-.09,ph:0,sp:1.0,amp:.13,k:4.4,w:1},{x:.08,ph:2.1,sp:.85,amp:.16,k:3.9,w:1.15},{x:0,ph:4.2,sp:1.15,amp:.1,k:5.3,w:.8},{x:-.02,ph:5.6,sp:.7,amp:.2,k:3.2,w:1.5}];
 const fit=()=>{const r=cv.getBoundingClientRect(),q=1;cv.style.filter='blur('+Math.max(1.5,r.width*.012).toFixed(1)+'px)';W=r.width;H=r.height;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0)};

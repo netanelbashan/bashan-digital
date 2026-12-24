@@ -21,6 +21,8 @@ let live=0,last=0;const step=()=>{const h=innerHeight,m=scrollY+h/2,k=innerWidth
 panes.forEach(o=>{const q=Math.max(-1,Math.min(1,(o.c-m)/h)),t=o.d*(4+q*16)*k;o.v=o.v===null?t:o.v+(t-o.v)*.14;if(Math.abs(t-o.v)>.02)mv=1;o.e.style.setProperty('--ry',o.v.toFixed(2)+'deg');o.e.style.setProperty('--sx',(q*90).toFixed(1)+'%')});
 if(mv||performance.now()-last<200)requestAnimationFrame(step);else live=0};
 const go=()=>{last=performance.now();if(!live){live=1;requestAnimationFrame(step)}};addEventListener('scroll',go,{passive:true});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{measure();go()},150)});addEventListener('load',()=>{measure();go()});d.fonts.ready.then(()=>{measure();go()});measure();go()}
+/* phones: the contact bar is there only while no other contact button is on the screen */
+{const bar=$('#cta');if(bar){const seen=new Map,io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));bar.classList.toggle('on',![...seen.values()].includes(true))});$$('.hero,footer,main .bt.p,.band .bt').forEach(e=>io.observe(e))}}
 (()=>{const D=document,R=D.documentElement,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!fine||calm)return;
 const cv=D.getElementById('cc'),g=cv.getContext('2d'),ch=D.getElementById('ch');let W,H,k;const size=()=>{k=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*k;cv.height=H*k;g.setTransform(k,0,0,k,0,0)};size();addEventListener('resize',size);
 let mode=1,x=-99,y=-99,live=0,seen=0,a1={x:0,y:0},tr=[];
