@@ -318,3 +318,11 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::s
 @media(hover:none){.bt:hover,.kinds li:hover .ic{transform:none!important;box-shadow:none}.bt.g:hover{box-shadow:inset 0 0 0 1px #FAF2E780}.kinds li:hover,.nextp:hover{padding-inline-start:0;background:none}.bt:active{transform:translateY(1px)!important}}
 /* founders' portraits: fixed in the frame, bottom edge melts into the ground colour */
 .pic.por img{top:0;height:100%;object-position:50% 100%}.pic.por::after{display:none}
+/* brass line ornaments: every line is the diamond of the logo. Only in empty places, never moving, never on the hero or the founders */
+.rose,.close,.wkb{isolation:isolate}
+.rose::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(30vw,480px);aspect-ratio:1;background:url(media/orn-rose.svg) center/contain no-repeat}
+.faq::before{right:-5vw;bottom:-2vw}.rw1::before{left:-4vw;top:max(6svh,52px)}.then::before{left:-4vw;top:1vw}.nf::before{left:-3vw;bottom:0}
+.close::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:clamp(18px,2.2vw,36px);border:clamp(64px,7.6vw,112px) solid transparent;border-image:url(media/orn-frame.svg) 120}
+.wkb>i{display:none}.wkb::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-20px;border:clamp(56px,5.6vw,84px) solid transparent;border-image:url(media/orn-frame.svg) 120}
+@media(min-width:1280px){.fin{flex-wrap:nowrap}.fin>*{flex:none}.fin>div{order:2}.fin::after{content:"";order:1;flex:0 1 460px;min-width:0;aspect-ratio:600/220;align-self:center;background:url(media/orn-mid.svg) center/contain no-repeat}}
+@media(max-width:760px){.wkb::before{display:none}.rose::before{width:230px}.faq::before{right:auto;left:-104px;bottom:auto;top:34px}.rw1::before{left:-96px;top:64px}.then::before{left:-104px;top:44px}.nf::before{left:-60px;bottom:-30px}.close::before{inset:12px;border-width:64px}}

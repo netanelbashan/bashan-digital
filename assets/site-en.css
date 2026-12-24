@@ -318,6 +318,14 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::s
 @media(hover:none){.bt:hover,.kinds li:hover .ic{transform:none!important;box-shadow:none}.bt.g:hover{box-shadow:inset 0 0 0 1px #FAF2E780}.kinds li:hover,.nextp:hover{padding-inline-start:0;background:none}.bt:active{transform:translateY(1px)!important}}
 /* founders' portraits: fixed in the frame, bottom edge melts into the ground colour */
 .pic.por img{top:0;height:100%;object-position:50% 100%}.pic.por::after{display:none}
+/* brass line ornaments: every line is the diamond of the logo. Only in empty places, never moving, never on the hero or the founders */
+.rose,.close,.wkb{isolation:isolate}
+.rose::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(30vw,480px);aspect-ratio:1;background:url(media/orn-rose.svg) center/contain no-repeat}
+.faq::before{left:-5vw;bottom:-2vw}.rw1::before{right:-4vw;top:max(6svh,52px)}.then::before{right:-4vw;top:1vw}.nf::before{right:-3vw;bottom:0}
+.close::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:clamp(18px,2.2vw,36px);border:clamp(64px,7.6vw,112px) solid transparent;border-image:url(media/orn-frame.svg) 120}
+.wkb>i{display:none}.wkb::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-20px;border:clamp(56px,5.6vw,84px) solid transparent;border-image:url(media/orn-frame.svg) 120}
+@media(min-width:1280px){.fin{flex-wrap:nowrap}.fin>*{flex:none}.fin>div{order:2}.fin::after{content:"";order:1;flex:0 1 460px;min-width:0;aspect-ratio:600/220;align-self:center;background:url(media/orn-mid.svg) center/contain no-repeat}}
+@media(max-width:760px){.wkb::before{display:none}.rose::before{width:230px}.faq::before{left:auto;right:-104px;bottom:auto;top:34px}.rw1::before{right:-96px;top:64px}.then::before{right:-104px;top:44px}.nf::before{right:-60px;bottom:-30px}.close::before{inset:12px;border-width:64px}}
 
 /* English only: the picture is mirrored too, so "Art" still stands on the paint */
 .bg :is(video,img),.stairs,.cmp{scale:-1 1}
@@ -330,6 +338,7 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::s
 .why h2{font-size:clamp(2.7rem,7.2vw,8rem)}
 @media(max-height:480px) and (orientation:landscape){.bframe{left:66%}}
 @media(max-width:760px) and (orientation:portrait){.bhead h2{font-size:min(9.4vw,3.9svh)}}
+@media(max-width:1699px){.fin::after{display:none}}
 @media(min-width:1001px){.mt h1{font-size:min(5.5vw,11.5svh)}}
 @media(min-width:761px){.why .obj{width:min(37vw,660px);top:1vw}.why h2{max-width:none}}
 @media(max-width:1024px) and (orientation:portrait){.hero{--h1:min(10.4vw,7svh)}.hero h1{font-size:var(--h1)}}
