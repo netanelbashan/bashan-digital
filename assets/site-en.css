@@ -1,7 +1,10 @@
-@font-face{font-family:'Heebo';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/heebo-he-610149.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
-@font-face{font-family:'Heebo';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/heebo-la-b3115a.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Miriam Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/miriam-libre-he-aa9817.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
-@font-face{font-family:'Miriam Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/miriam-libre-la-3da6e9.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}/* Bashan Digital · מערכת העיצוב · 21.12.2026 */
+@font-face{font-family:'Leon Head';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/leon-heavy.woff2) format('woff2');size-adjust:87%;ascent-override:108%;descent-override:41%;line-gap-override:0%;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Leon Head';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/leon-heavy.woff2) format('woff2');size-adjust:104%;ascent-override:90%;descent-override:35%;line-gap-override:0%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+2011-206F, U+2122, U+2190-2193, U+2212}
+@font-face{font-family:'Leon';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/leon-regular.woff2) format('woff2');size-adjust:100%;ascent-override:94%;descent-override:36%;line-gap-override:0%;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Leon';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/leon-regular.woff2) format('woff2');size-adjust:112%;ascent-override:84%;descent-override:32%;line-gap-override:0%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+2011-206F, U+2122, U+2190-2193, U+2212}
+@font-face{font-family:'Leon';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/leon-bold.woff2) format('woff2');size-adjust:100%;ascent-override:94%;descent-override:36%;line-gap-override:0%;unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+@font-face{font-family:'Leon';font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/leon-bold.woff2) format('woff2');size-adjust:112%;ascent-override:84%;descent-override:32%;line-gap-override:0%;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+2011-206F, U+2122, U+2190-2193, U+2212}
+/* Bashan Digital · מערכת העיצוב · 21.12.2026 */
 :root {
   /* צבעים: 60% לילה, 30% קרם, 10% פליז */
   --bg: #07191C;       /* הרקע, מתחת לסרטון */
@@ -16,8 +19,8 @@
   --line: rgb(250 242 231 / .2);
 
   /* פונטים */
-  --head: 'Miriam Libre', Arial, sans-serif;  /* 700 */
-  --text: 'Heebo', Arial, sans-serif;         /* 400, 600, 700 */
+  --head: 'Leon Head', Arial, sans-serif;  /* 700 */
+  --text: 'Leon', Arial, sans-serif;         /* 400, 600, 700 */
   --huge: clamp(3.6rem, 10.6vw, 12rem);
   --title: clamp(2.4rem, 6vw, 6.4rem);
   --sub: clamp(1.5rem, 2.4vw, 2.6rem);
@@ -61,7 +64,7 @@ footer{background:#07191c;padding:44px var(--m) 84px;display:flex;justify-conten
 /* selected work: one scene for each site. --u is a hundredth of the design width, held back on low screens, so a scene always fits. --v is the same for phones */
 .top{position:relative;z-index:1}.scs{position:relative;isolation:isolate;--u:min(1vw,1.72svh,17.3px);--v:min(1vw,.62svh,5.4px);padding-bottom:calc(var(--u)*7)}
 .scn{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--u)*52.8)}.scn::before{content:"";position:absolute;z-index:-1;inset:calc(var(--u)*-6.2) calc(50% - 50vw);background:radial-gradient(60% 50% at var(--gx) 50%,var(--c1),var(--c2) 46%,transparent);pointer-events:none}
-.n1{--gx:32%;--w:55.5;--f:12.3;--g:28.7;--c1:#a12f55f2;--c2:#5c1b36b8}.n2{--gx:66%;--w:51.7;--f:5;--g:16.9;--c1:#57a5b1c4;--c2:#33798485}.n3{--gx:32%;--w:54.2;--f:9.5;--g:22.5;--c1:#1a37d6bf;--c2:#0f239094}
+.n1{--gx:32%;--w:55.5;--f:11.2;--g:28.7;--c1:#a12f55f2;--c2:#5c1b36b8}.n2{--gx:66%;--w:51.7;--f:4.7;--g:16.9;--c1:#57a5b1c4;--c2:#33798485}.n3{--gx:32%;--w:54.2;--f:8.6;--g:22.5;--c1:#1a37d6bf;--c2:#0f239094}
 .pr{position:relative;flex:none;width:calc(var(--u)*var(--w));margin-right:calc(var(--u)*1.4)}.n2 .pr{margin-right:0;margin-left:calc(var(--u)*6.5)}.n1 .wd,.n3 .wd{order:-1}
 .scn .phone{position:absolute;width:calc(var(--u)*12);padding:calc(var(--u)*.48);border-radius:calc(var(--u)*1.95);bottom:calc(var(--u)*-3.7);left:calc(var(--u)*-6.8)}.scn .phone .win{aspect-ratio:420/909;border-radius:calc(var(--u)*1.5)}.scn .phone img{display:block;border-radius:0}.n2 .phone{left:auto;right:calc(var(--u)*-6.7)}.n3 .phone{left:calc(var(--u)*-10.4)}
 .dt{position:absolute;height:auto;filter:drop-shadow(0 26px 30px #000a);pointer-events:none}.n1 .dt{width:calc(var(--u)*14.3);right:calc(var(--u)*-3.2);bottom:calc(var(--u)*-5.8);rotate:-5deg}.n2 .dt{width:calc(var(--u)*11.1);left:calc(var(--u)*-9.4);top:calc(var(--u)*-10.6)}.n3 .dt{width:calc(var(--u)*22.2);right:calc(var(--u)*-4.2);bottom:calc(var(--u)*-14.7)}
@@ -147,12 +150,15 @@ picture{display:contents}
 html:has(dialog[open]){overflow:hidden}dialog{overscroll-behavior:contain}
 footer a,.wa{background:linear-gradient(var(--brass),var(--brass)) 100% calc(100% - 7px)/0 2px no-repeat;transition:background-size var(--lift)}:is(footer a,.wa):is(:hover,:focus-visible){background-size:100% 2px}
 
+/* Leon is wide: cards may not push the page, and short notes get more room */
+.demos li{min-width:0}.demos b{overflow-wrap:anywhere}.why .bit{max-width:21em}@media(max-width:760px){.demos b{font-size:1.12rem}}
+
 /* ---------- hero: an idea becomes a website, inside a laptop ----------
    With no script, or with reduced motion, this is the finished picture (stage 4).
    Physical sides are for Hebrew; build.py mirrors them for English. */
 .hero{--sw:min(50vw,78svh);--F:max(101.6vw,181svh);--ax:105%;--tx:-5%;--d:1;position:relative;height:100svh;overflow:clip}
 .hbg{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 50%,#12444a,#0a262a 55%,#06151800),#061518;pointer-events:none}.js .hbg{position:fixed;opacity:clamp(0,calc(1.2 - var(--hs,0)*1.8),1)}
-.hero h1{position:absolute;z-index:4;top:max(88px,10.4svh);inset-inline:0;text-align:center;font-size:min(6.05vw,10.6svh);line-height:1.05;letter-spacing:-.01em;white-space:nowrap;translate:0 calc(var(--hs,0)*-9svh)}.hero h1 span{display:inline-block}.hb{color:var(--brass)}
+.hero h1{position:absolute;z-index:4;top:max(88px,10.4svh);inset-inline:0;text-align:center;font-size:min(5.75vw,10.6svh);line-height:1.05;letter-spacing:-.01em;white-space:nowrap;translate:0 calc(var(--hs,0)*-9svh)}.hero h1 span{display:inline-block}.hb{color:var(--brass)}
 .hsub{position:absolute;z-index:4;inset-inline-start:var(--m);bottom:5.4svh;width:min(23em,25vw);font-size:clamp(17px,1.38vw,24px);line-height:1.45;text-wrap:balance}
 .hcta{position:absolute;z-index:4;inset-inline-end:var(--m);bottom:5.4svh;display:flex;gap:12px}.hcta .bt{padding:17px 24px;font-size:clamp(16px,1.18vw,20px)}
 .hl{position:absolute;z-index:4;top:calc(28.5svh - 9px);min-height:44px;display:flex;gap:.6em;align-items:center;white-space:nowrap;font-size:clamp(15px,1.32vw,22px);transition:opacity .8s}.hl i{width:2.2em;height:1px;background:var(--brass);transition:scale .8s cubic-bezier(.2,.8,.2,1);transform-origin:50% 50%}.hl b{font-weight:600;color:var(--brass)}.hl.a{inset-inline-start:var(--m)}.hl.t{inset-inline-end:var(--m)}.hl:hover i{scale:1.5 1}
@@ -226,7 +232,7 @@ footer a,.wa{background:linear-gradient(var(--brass),var(--brass)) 100% calc(100
 /* phones, and tablets held upright: one column */
 @media(max-width:1024px) and (orientation:portrait){
 /* the laptop takes the space that is left between the names and the sentence: --dt is where it starts, --bs what stays free under it, --pr its height with the phone */
-.hero{--dt:calc(var(--t) + var(--h1)*3.09 + 56px);--bs:calc(5.4svh + 84px);--pr:.86;--sw:min(80vw,calc((100svh - var(--dt) - var(--bs))/var(--pr)));--F:118svh;--h1:min(13.9vw,7.6svh);--t:max(82px,9.6svh)}
+.hero{--dt:calc(var(--t) + var(--h1)*3.09 + 56px);--bs:calc(5.4svh + 84px);--pr:.86;--sw:min(80vw,calc((100svh - var(--dt) - var(--bs))/var(--pr)));--F:118svh;--h1:min(13.1vw,7.6svh);--t:max(82px,9.6svh)}
 .hero h1{top:var(--t);inset-inline:var(--m);text-align:start;font-size:var(--h1);line-height:1.03}.hero h1 span{display:block}
 .hl{top:calc(var(--t) + var(--h1)*3.09 + 4px)}.hdev{top:var(--dt)}
 .hsub{width:min(23em,34vw)}.hph{width:29%;right:-1%;bottom:-18%}
@@ -253,6 +259,9 @@ footer a,.wa{background:linear-gradient(var(--brass),var(--brass)) 100% calc(100
 .hl i{width:1em}.hl{gap:.4em}.hero h1{top:66px;font-size:min(6.05vw,11svh)}.hdev{top:calc(74px + min(6.05vw,11svh))}.hl{top:calc(70px + min(6.05vw,11svh));font-size:13.5px}
 .hsub{font-size:15px;bottom:14px;width:24vw}.hcta{flex-direction:column;bottom:14px;gap:8px;inset-inline:auto var(--m)}.hcta .bt{padding:12px 13px;font-size:14.5px;line-height:20px;text-align:center}
 }
+
+/* Leon is wide: on small laptops the names keep clear of the laptop picture */
+@media(max-width:1240px) and (orientation:landscape),(min-width:761px) and (max-width:1240px) and (min-aspect-ratio:1/1){.hl{font-size:13.5px;gap:.45em}.hl i{width:1.1em}}
 
 /* ---------- inner pages ---------- */
 html{scroll-padding-top:100px}
@@ -294,7 +303,7 @@ html{scroll-padding-top:100px}
 .nextp{display:block;border-top:1px solid var(--line);padding:clamp(28px,3.4vw,60px) 0;transition:padding var(--lift)}.nextp b{display:block;font:700 clamp(2.6rem,8vw,9rem)/1.02 var(--head);letter-spacing:-.02em;transition:color var(--lift)}.nextp:hover{padding-inline-start:26px}.nextp:hover b{color:var(--brass)}
 .last .fin{margin-bottom:clamp(60px,7vw,120px)}
 /* services: four fields around the mark */
-.srv h1{font-size:clamp(3rem,8.6vw,9.8rem);line-height:1;max-width:9em;text-wrap:balance}
+.srv h1{font-size:clamp(2.8rem,8vw,9.2rem);line-height:1;max-width:9em;text-wrap:balance}
 .quad{position:relative;display:grid;grid-template-columns:1fr 1fr}.quad li{list-style:none;padding:clamp(34px,5vw,92px) 0}.quad li:nth-child(odd){padding-inline-end:clamp(40px,7vw,130px)}.quad li:nth-child(even){padding-inline-start:clamp(40px,7vw,130px)}
 .quad::before,.quad::after{content:"";position:absolute;background:linear-gradient(90deg,#7fd0cf00,#7fd0cf80 20%,#ebc07199 80%,#ebc07100)}.quad::before{right:0;left:0;top:50%;height:1px}.quad::after{top:0;bottom:0;right:50%;width:1px;background:linear-gradient(#7fd0cf00,#7fd0cf80 20%,#ebc07199 80%,#ebc07100)}
 .quad .mk{position:absolute;z-index:1;left:50%;top:50%;width:clamp(74px,7.6vw,128px);translate:-50% -50%;background:radial-gradient(closest-side,#07191c 62%,#07191c00);padding:clamp(14px,1.4vw,24px);box-sizing:content-box}
@@ -313,7 +322,7 @@ html:not(.js) .band .sec{background:none}
 .faq{display:grid;grid-template-columns:1fr 2fr;gap:40px clamp(30px,6vw,110px)}.faq h2{font-size:var(--title)}.faq .bit{margin-top:22px}.faq .bit a{padding:12px 0}.faq dl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,4vw,70px) clamp(28px,3.6vw,64px)}.faq dt{font:700 clamp(1.25rem,1.7vw,1.8rem)/1.25 var(--head);letter-spacing:-.01em;margin-bottom:10px}.faq dd{margin:0}
 /* the meeting: everything in one screen */
 .mt{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;gap:40px clamp(34px,6vw,120px);align-items:center;padding-top:max(13svh,104px);padding-bottom:7svh}
-.mt h1{font-size:clamp(2.9rem,min(7.4vw,14.5svh),8.6rem);line-height:1;text-wrap:balance}.mt .lead{margin-top:24px;max-width:24em}.mt .bit{margin-top:16px;font-weight:600}
+.mt h1{font-size:clamp(2.7rem,min(6.7vw,14svh),8rem);line-height:1;text-wrap:balance}.mt .lead{margin-top:24px;max-width:24em}.mt .bit{margin-top:16px;font-weight:600}
 /* who will be on the Zoom call: two windows, brass for design and teal for development */
 .call{display:flex;gap:10px;margin-top:clamp(22px,3.4svh,36px);max-width:420px}.call div{flex:1}.call i{display:flex;align-items:flex-end;aspect-ratio:1/.92;overflow:hidden;border-radius:12px;background:#EBC071}.call .t i{background:#1C595D}.call img{display:block;width:100%;height:auto}.call p{margin:8px 0 0;font-size:var(--tiny);line-height:1.4}
 form{background:#0c2b2fd9;border-top:2px solid var(--brass);padding:clamp(22px,2.6vw,46px);display:grid;gap:clamp(16px,2.4svh,26px)}
@@ -359,14 +368,15 @@ html{-webkit-tap-highlight-color:transparent;scrollbar-color:#1c595d #07191c}::s
 @media(max-height:480px){.js .cta{display:none}}
 
 /* selected work: the glow follows its screen to the other side, and the Latin name needs more room */
-.n1,.n3{--gx:68%}.n2{--gx:34%}@media(min-width:761px){.n1{--f:9}}
+.n1,.n3{--gx:68%}.n2{--gx:34%}@media(min-width:761px){.n1{--f:8.3}}
 /* English only: the picture is mirrored too, so "Art" still stands on the paint */
 .bg :is(video,img),.stairs,.cmp{scale:-1 1}
 .go .bg :is(video,img){animation-name:zoomen}@keyframes zoomen{from{scale:-1.1 1.1;opacity:0}}
-.hero{--ax:-5%;--tx:105%;--d:-1}.hv,.hstroke,.hnet{scale:-1 1}.hero h1{font-size:min(4.7vw,10.6svh)}.hl{font-size:clamp(14px,1.18vw,21px)}.hl i{width:1.1em}
+.hero{--ax:-5%;--tx:105%;--d:-1}.hv,.hstroke,.hnet{scale:-1 1}.hero h1{font-size:min(4.7vw,10.6svh)}.hl{font-size:clamp(12.5px,1.12vw,20px)}.hl i{width:1.1em}
 .hbox.b1{right:auto;left:16.8cqw;width:66.8cqw}.hbox.b2{right:auto;left:26.6cqw;width:47cqw;top:11.2cqw;height:16.6cqw}.hbox.b3{right:auto;left:33.6cqw;width:16.6cqw;top:39.4cqw;height:5.1cqw}.hcur{right:auto;left:44cqw}
 @media(prefers-reduced-motion:no-preference){.js .hero:not(.still) .hword{clip-path:inset(-10% 100% -10% 0)}.js .hero.art:not(.still) .hword{clip-path:inset(-10% 0 -10% 0)}}
 .stairs{transform-origin:50% 50%}.stair{scale:-1 1}
+@media(max-width:389px){.hl i{display:none}}
 @media(min-width:601px){.split h2{padding-inline-start:.44em}}/* the colour changes exactly before "Technology" */
 .why h2{font-size:clamp(2.7rem,7.2vw,8rem)}
 @media(max-height:480px) and (orientation:landscape){.bframe{left:66%}}
